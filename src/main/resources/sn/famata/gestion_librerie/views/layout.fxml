@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="400.0" prefWidth="800.0"
+            xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="sn.famata.gestion_librerie.HelloController"
+            style="-fx-background-color: #f4f6f9;">
+
+    <!-- ===== HEADER ===== -->
+    <top>
+        <VBox spacing="10"
+              style="-fx-background-color: linear-gradient(to right, #141E30, #243B55);
+                     -fx-padding: 15;
+                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 10, 0.3, 0, 4);">
+
+            <children>
+
+                <!-- Titre -->
+                <Label text="📚 GESTION DE BIBLIOTHÈQUE"
+                       style="-fx-text-fill: #E0E0E0;
+                              -fx-font-size: 20px;
+                              -fx-font-weight: bold;" />
+
+                <!-- Menu -->
+                <MenuBar style="-fx-background-color: transparent;
+                                 -fx-font-weight: bold;">
+
+                    <menus>
+
+                        <Menu text="Accueil"
+                              style="-fx-text-fill: #E0E0E0; -fx-font-weight: bold;">
+                            <items>
+                                <MenuItem text="Fermer"/>
+                            </items>
+                        </Menu>
+
+                        <Menu text="Livre"
+                              style="-fx-text-fill: #E0E0E0; -fx-font-weight: bold;">
+                            <items>
+                                <MenuItem onAction="#afficheAjoutLivre" text="Ajouter un livre"/>
+                                <MenuItem onAction="#afficheListeLivre" text="Liste des livres"/>
+                            </items>
+                        </Menu>
+
+                        <Menu text="Etudiants"
+                              style="-fx-text-fill: #E0E0E0; -fx-font-weight: bold;">
+                            <items>
+                                <MenuItem onAction="#afficheGestionEtudiant" text=" Gestion des étudiants"/>
+
+                            </items>
+                        </Menu>
+
+                        <Menu text="Emprunt"
+                              style="-fx-text-fill: #E0E0E0; -fx-font-weight: bold;">
+                            <items>
+                                <MenuItem onAction="#afficheAjoutEmprunt" text=" Enregistrer un emprunt"/>
+
+                            </items>
+                        </Menu>
+
+                    </menus>
+
+                </MenuBar>
+
+            </children>
+        </VBox>
+    </top>
+
+    <!-- ===== CONTENU (NE PAS MODIFIER) ===== -->
+    <center>
+        <StackPane fx:id="stackPane"
+                   style="-fx-padding: 20;">
+        </StackPane>
+    </center>
+
+</BorderPane>

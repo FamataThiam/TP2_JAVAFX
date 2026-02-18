@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="sn.famata.gestion_librerie.Controller.LivreController"
+            prefHeight="500.0" prefWidth="800.0"
+            style="-fx-background-color: #f4f6f9;">
+
+    <children>
+
+        <VBox spacing="20"
+              AnchorPane.topAnchor="20"
+              AnchorPane.leftAnchor="40"
+              AnchorPane.rightAnchor="40"
+              AnchorPane.bottomAnchor="20">
+
+            <!-- ===== TITRE ===== -->
+            <Label text="📚 Gestion des Livres"
+                   style="-fx-font-size: 22px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #243B55;" />
+
+            <!-- ===== FORMULAIRE AJOUT ===== -->
+            <VBox spacing="15"
+                  style="-fx-background-color: white;
+                         -fx-padding: 20;
+                         -fx-background-radius: 10;
+                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 10, 0.3, 0, 4);">
+
+                <Label text="➕ Ajouter un nouveau livre"
+                       style="-fx-font-size: 16px;
+                              -fx-font-weight: bold;" />
+
+                <GridPane hgap="15" vgap="15">
+
+                    <Label text="ISBN :" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtISBN"
+                               promptText="Entrer l'ISBN"
+                               GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <Label text="Titre :" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtTitre"
+                               promptText="Entrer le titre du livre"
+                               GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Auteur :" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtAuteur"
+                               promptText="Entrer le nom de l'auteur"
+                               GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+
+
+                </GridPane>
+
+                <Button text="💾 Enregistrer"
+                        onAction="#ajouterLivre"
+                        style="-fx-background-color: #243B55;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 8;" />
+
+            </VBox>
+
+            <!-- ===== LISTE DES LIVRES ===== -->
+            <VBox spacing="10"
+                  style="-fx-background-color: white;
+                         -fx-padding: 20;
+                         -fx-background-radius: 10;
+                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 10, 0.3, 0, 4);">
+
+                <Label text="📖 Liste des livres"
+                       style="-fx-font-size: 16px;
+                              -fx-font-weight: bold;" />
+
+                <TableView fx:id="tableLivre" prefHeight="200">
+                    <columns>
+                        <TableColumn fx:id="colID" text="ID" prefWidth="50"/>
+                        <TableColumn fx:id="colISBN" text="ISBN" prefWidth="100"/>
+                        <TableColumn fx:id="colTitre" text="Titre" prefWidth="180"/>
+                        <TableColumn fx:id="colAuteur" text="Auteur" prefWidth="180"/>
+                        <TableColumn fx:id="colDisponibilite" text="Disponibilité" prefWidth="120"/>
+                    </columns>
+                </TableView>
+
+            </VBox>
+
+        </VBox>
+
+    </children>
+
+</AnchorPane>

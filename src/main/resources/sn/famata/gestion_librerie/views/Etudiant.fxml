@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="sn.famata.gestion_librerie.Controller.EtudiantController"
+            prefHeight="650.0" prefWidth="900.0" style="-fx-background-color: #f4f6f9;">
+    <children>
+        <VBox spacing="15" AnchorPane.topAnchor="20" AnchorPane.leftAnchor="40" AnchorPane.rightAnchor="40" AnchorPane.bottomAnchor="20">
+
+            <Label text="🎓 Gestion des Étudiants" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2C3E50;" />
+
+            <VBox spacing="15" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 4);">
+                <GridPane hgap="15" vgap="10">
+                    <Label text="Matricule (Auto) :" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtMatricule" editable="false"
+                               style="-fx-background-color: #eeeeee;"
+                               GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Prénom :" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                    <TextField fx:id="txtPrenom" promptText="Mamadou" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                    <Label text="Nom :" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtNom" promptText="Diop" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Email :" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                    <TextField fx:id="txtEmail" promptText="etudiant@univ.sn" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+                </GridPane>
+
+                <HBox spacing="10" alignment="CENTER">
+                    <Button text="💾 Enregistrer" onAction="#handleEnregistrer" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 20;"/>
+                    <Button text="🔄 Modifier" onAction="#handleModifier" style="-fx-background-color: #2980b9; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 20;"/>
+                    <Button text="🗑 Supprimer" onAction="#handleSupprimer" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 20;"/>
+                    <Button text="🧹 Vider" onAction="#clearFields" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-padding: 8 20;"/>
+                </HBox>
+            </VBox>
+
+            <TableView fx:id="tableEtudiants" onMouseClicked="#handleTableClick" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                    <TableColumn fx:id="colMatricule" text="Matricule" prefWidth="120"/>
+                    <TableColumn fx:id="colPrenom" text="Prénom" prefWidth="180"/>
+                    <TableColumn fx:id="colNom" text="Nom" prefWidth="180"/>
+                    <TableColumn fx:id="colEmail" text="Email" prefWidth="250"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </children>
+</AnchorPane>

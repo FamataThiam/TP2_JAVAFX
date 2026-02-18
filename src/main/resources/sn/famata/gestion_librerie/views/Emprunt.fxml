@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="sn.famata.gestion_librerie.Controller.EmpruntController"
+            prefHeight="600.0" prefWidth="850.0" style="-fx-background-color: #f4f6f9;">
+    <children>
+        <VBox spacing="15" AnchorPane.topAnchor="20" AnchorPane.leftAnchor="40" AnchorPane.rightAnchor="40" AnchorPane.bottomAnchor="20">
+
+            <Label text="📅 Gestion des Emprunts" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2C3E50;" />
+
+            <VBox spacing="15" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 4);">
+                <Label text="➕ Nouvel Emprunt" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+
+                <GridPane hgap="15" vgap="15">
+                    <Label text="Étudiant :" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cbEtudiant" prefWidth="300" promptText="Choisir l'étudiant" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Livre :" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                    <ComboBox fx:id="cbLivre" prefWidth="300" promptText="Choisir le livre" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                    <Label text="Date Emprunt :" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <DatePicker fx:id="dpDateEmprunt" prefWidth="300" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Date Retour :" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                    <DatePicker fx:id="dpDateRetour" prefWidth="300" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+                </GridPane>
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Button text="💾 Valider Emprunt" onAction="#handleEnregistrer"
+                            style="-fx-background-color: #243B55; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 8 20;"/>
+                    <Button text="🗑 Supprimer" onAction="#handleSupprimer"
+                            style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 20;"/>
+                    <Button text="🧹 Vider" onAction="#clearFields" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-padding: 8 20;"/>
+                    <Button text="Générer PDF"
+                            onAction="#handleGenererPdf"
+                            prefWidth="150"/>
+                    <Button text="📧 Envoyer Mail"
+                            onAction="#handleEnvoyerMail"
+                            style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 20;"/>
+
+                </HBox>
+            </VBox>
+
+            <TableView fx:id="tableEmprunts" onMouseClicked="#handleTableClick" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                    <TableColumn fx:id="colEtudiant" text="Étudiant (Matricule)" prefWidth="200"/>
+                    <TableColumn fx:id="colLivre" text="Livre (Titre)" prefWidth="200"/>
+                    <TableColumn fx:id="colDateE" text="Date Emprunt" prefWidth="150"/>
+                    <TableColumn fx:id="colDateR" text="Date Retour" prefWidth="150"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </children>
+</AnchorPane>
